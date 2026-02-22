@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoalPunish | Stay Accountable</title>
+    <meta name="description" content="Daily goals tracker that assigns you a harsh punishment if you fail your tasks.">
+    <meta name="theme-color" content="#0d0e1a" id="metaThemeColor">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="dark">
+
+    <!-- ── Navbar ── -->
+    <header class="navbar">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                    <path d="M2 17l10 5 10-5" />
+                    <path d="M2 12l10 5 10-5" />
+                </svg>
+            </div>
+            <h1>GoalPunish</h1>
+        </div>
+        <div class="navbar-actions">
+            <button id="themeToggleBtn" class="icon-btn" aria-label="Toggle Theme" title="Toggle Theme">
+                ☀️
+            </button>
+        </div>
+    </header>
+
+    <!-- ── Main ── -->
+    <main class="container">
+
+        <!-- Install Prompt -->
+        <div id="installPrompt" class="install-prompt hidden">
+            <div style="display:flex;align-items:center;gap:10px;flex:1;">
+                <svg width="22" height="22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" viewBox="0 0 24 24" style="flex-shrink:0">
+                    <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <p>Install GoalPunish for offline use &amp; notifications!</p>
+            </div>
+            <button id="installAppBtn" class="btn">Add to Home Screen</button>
+        </div>
+
+        <!-- Add Goal Form -->
+        <section class="add-goal-section pane">
+            <div class="section-header">
+                <div class="section-icon">
+                    <svg width="18" height="18" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" viewBox="0 0 24 24">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                </div>
+                <h2>New Goal</h2>
+            </div>
+            <form id="goalForm" autocomplete="off">
+                <div class="input-group">
+                    <label for="goalTitle">Goal Title</label>
+                    <input type="text" id="goalTitle" placeholder="e.g. Code for 2 hours straight" required>
+                </div>
+                <div class="input-group">
+                    <label for="goalDesc">Description</label>
+                    <textarea id="goalDesc" placeholder="What exactly will you accomplish?" rows="3"
+                        required></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="goalDeadline">Deadline</label>
+                    <input type="datetime-local" id="goalDeadline" required>
+                </div>
+                <button type="submit" class="btn primary-btn block-btn" id="addGoalBtn">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    Add Goal
+                </button>
+            </form>
+        </section>
+
+        <!-- Goals List -->
+        <section class="goals-section">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;">
+                <div class="section-icon">
+                    <svg width="18" height="18" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" viewBox="0 0 24 24">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h2 style="margin:0">Active Goals <span id="goalsCount" class="count-badge" style="display:none"></span>
+                </h2>
+            </div>
+            <div id="goalsList" class="goals-list"></div>
+        </section>
+
+        <!-- Punishments -->
+        <section class="punishments-section" style="display:none;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;">
+                <div class="section-icon" style="background:linear-gradient(135deg,#ef4444,#dc2626)">
+                    <svg width="18" height="18" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" viewBox="0 0 24 24">
+                        <path
+                            d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                    </svg>
+                </div>
+                <h2 style="margin:0;color:var(--red-500)">Punishments <span id="punishmentsCount" class="count-badge"
+                        style="background:linear-gradient(135deg,#ef4444,#dc2626);display:none"></span></h2>
+            </div>
+            <div id="punishmentsList" class="goals-list punishments-list"></div>
+        </section>
+
+    </main>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Title</h2>
+                <button id="closeModalBtn" class="close-btn" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer" id="modalFooter"></div>
+        </div>
+    </div>
+
+    <!-- Hidden alarm audio -->
+    <audio id="alarmAudio" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"
+        preload="auto"></audio>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
